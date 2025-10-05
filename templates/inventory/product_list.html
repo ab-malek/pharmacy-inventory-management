@@ -1,0 +1,124 @@
+{% extends 'base.html' %}
+
+{% block title %}Products - Pharmacy Inventory{% endblock %}
+
+{% block content %}
+<div class="d-flex justify-content-between flex-wrap flex-md-nowrap align-items-center pt-3 pb-2 mb-3 border-bottom">
+    <h1 class="h2">Medicine Inventory</h1>
+    <a href="{% url 'add_product' %}" class="btn btn-primary">
+        <i class="fas fa-plus"></i> Add New Medicine
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <div class="table-responsive">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>
+                            <a href="?sort=name&dir={% if sort == 'name' and dir == 'asc' %}desc{% else %}asc{% endif %}">
+                                Name
+                                {% if sort == 'name' %}
+                                    {% if dir == 'asc' %}<i class="fas fa-sort-up"></i>{% else %}<i class="fas fa-sort-down"></i>{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=generic_name&dir={% if sort == 'generic_name' and dir == 'asc' %}desc{% else %}asc{% endif %}">
+                                Generic Name
+                                {% if sort == 'generic_name' %}
+                                    {% if dir == 'asc' %}<i class="fas fa-sort-up"></i>{% else %}<i class="fas fa-sort-down"></i>{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=batch_number&dir={% if sort == 'batch_number' and dir == 'asc' %}desc{% else %}asc{% endif %}">
+                                Batch Number
+                                {% if sort == 'batch_number' %}
+                                    {% if dir == 'asc' %}<i class="fas fa-sort-up"></i>{% else %}<i class="fas fa-sort-down"></i>{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=quantity&dir={% if sort == 'quantity' and dir == 'asc' %}desc{% else %}asc{% endif %}">
+                                Quantity
+                                {% if sort == 'quantity' %}
+                                    {% if dir == 'asc' %}<i class="fas fa-sort-up"></i>{% else %}<i class="fas fa-sort-down"></i>{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=price&dir={% if sort == 'price' and dir == 'asc' %}desc{% else %}asc{% endif %}">
+                                Price
+                                {% if sort == 'price' %}
+                                    {% if dir == 'asc' %}<i class="fas fa-sort-up"></i>{% else %}<i class="fas fa-sort-down"></i>{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=expiry_date&dir={% if sort == 'expiry_date' and dir == 'asc' %}desc{% else %}asc{% endif %}">
+                                Expiry Date
+                                {% if sort == 'expiry_date' %}
+                                    {% if dir == 'asc' %}<i class="fas fa-sort-up"></i>{% else %}<i class="fas fa-sort-down"></i>{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        <th>
+                            <a href="?sort=manufacturer&dir={% if sort == 'manufacturer' and dir == 'asc' %}desc{% else %}asc{% endif %}">
+                                Manufacturer
+                                {% if sort == 'manufacturer' %}
+                                    {% if dir == 'asc' %}<i class="fas fa-sort-up"></i>{% else %}<i class="fas fa-sort-down"></i>{% endif %}
+                                {% endif %}
+                            </a>
+                        </th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for medicine in medicines %}
+                    <tr>
+                        <td>{{ medicine.name }}</td>
+                        <td>{{ medicine.generic_name }}</td>
+                        <td>{{ medicine.batch_number }}</td>
+                        <td>
+                            {% if medicine.is_low_stock %}
+                                <span class="badge bg-warning">{{ medicine.quantity }}</span>
+                            {% else %}
+                                {{ medicine.quantity }}
+                            {% endif %}
+                        </td>
+                        <td>Tk{{ medicine.price }}</td>
+                        <td>
+                            {% if medicine.is_expiring_soon %}
+                                <span class="badge bg-danger">{{ medicine.expiry_date }}</span>
+                            {% elif medicine.is_expired %}
+                                <span class="badge bg-dark">{{ medicine.expiry_date }} (Expired)</span>
+                            {% else %}
+                                {{ medicine.expiry_date }}
+                            {% endif %}
+                        </td>
+                        <td>{{ medicine.manufacturer }}</td>
+                        <td>
+                            {% if medicine.is_expired %}
+                                <span class="badge bg-dark">Expired</span>
+                            {% elif medicine.is_expiring_soon %}
+                                <span class="badge bg-danger">Expiring Soon</span>
+                            {% elif medicine.is_low_stock %}
+                                <span class="badge bg-warning">Low Stock</span>
+                            {% else %}
+                                <span class="badge bg-success">Good</span>
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% empty %}
+                    <tr>
+                        <td colspan="8" class="text-center">No medicines found.</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+{% endblock %}
